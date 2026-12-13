@@ -1,0 +1,8 @@
+public enum UserEventType {
+    TASK_CREATED,
+    TASK_COMPLETED,
+    TASK_DELETED,
+    TASK_UPDATED,
+    EXPERIENCE_GAINED,
+    EXPERIENCE_LOST
+}
