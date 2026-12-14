@@ -2,19 +2,25 @@ import java.time.Instant;
 
 public class OneTimeTask extends Task
 {
-    @Override
+    public OneTimeTask(int UUID, String taskName, String description, Priority priority, Instant deadline, TaskStatus status, Category category, int skipCount)
+    {
+        super(UUID, taskName, description, priority, deadline, status, category, skipCount);
+    }
+
     public boolean isRecurring()
     {
         return false;
     }
 
     @Override
-    public void onCompleted(Instant now)
+    public void onCompletion(Instant now)
     {
+        markFinished();
     }
 
     @Override
     public void onExpiration(Instant now)
     {
+        markAbandoned();
     }
 }
