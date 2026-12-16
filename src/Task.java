@@ -10,8 +10,9 @@ public class Task {
     private TaskStatus status;
     private Category category;
     private int skipCount;
+    private CountingPoints countingPoints;
 
-    public Task(int UUID, String taskName, String description, Priority priority, Instant deadline, TaskStatus status, Category category, int skipCount) {
+    public Task(int UUID, String taskName, String description, Priority priority, Instant deadline, TaskStatus status, Category category, int skipCount, CountingPoints countingPoints) {
         this.UUID = UUID;
         this.taskName = taskName;
         this.description = description;
@@ -20,6 +21,7 @@ public class Task {
         this.status = status;
         this.category = category;
         this.skipCount = skipCount;
+        this.countingPoints = countingPoints;
     }
 
     public int getId() {
@@ -109,9 +111,42 @@ public class Task {
         deadline = newDeadline;
     }
 
-//    public int calculateExperience(Instant now) {
-//
-//    }
+    public int calculatePoints(User user) {
+        setCountingPoints(user);
+        if (this.countingPoints == null) {
+            this.countingPoints = new CountingPointsNormal();
+        }
+        return this.countingPoints.countingPoints(this);
+    }
+
+    public void setCountingPoints (User user) {
+        int completed = 0;
+        int abandoned = 0;
+
+        for (UserHistoryEntry userHistoryEntry : user.getHistory()) {
+            if (userHistoryEntry.taskSnapshot().categoryName().equals(this.category.getName())) {
+                if (userHistoryEntry.eventType() == UserEventType.TASK_ABANDONED) {
+                    abandoned++;
+                } else if (userHistoryEntry.eventType() == UserEventType.TASK_COMPLETED) {
+                    completed++;
+                }
+            }
+        }
+
+        if (completed+abandoned == 0) {
+            countingPoints = new CountingPointsNormal();
+            return;
+        }
+        double ratio = (double) completed/(double) (abandoned+completed);
+        if (ratio < 0.5) {
+            countingPoints = new CountingPointsToBuild();
+        } else if (ratio < 0.8) {
+            countingPoints = new CountingPointsNormal();
+        } else {
+            countingPoints = new CountingPointsBuilt();
+        }
+    }
+
 
     public void markFinished() {
         status = TaskStatus.COMPLETED;

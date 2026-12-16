@@ -1,23 +1,11 @@
-package CountingPoints;
-
 import java.time.Duration;
 import java.time.Instant;
-
-enum Priority {
-    VERY_LOW,
-    LOW,
-    MEDIUM,
-    HIGH,
-    VERY_HIGH,
-    URGENT
-}
-
-public class CountingPointsBase {
-    int getPointValue(TaskScoreInput task) {
+public abstract class CountingPointsBase {
+    int getPointValue(Task task) {
 
         //zmienne do zmiany po napisaniu task
-        final Priority priority = task.priority();
-        final Instant deadline = task.deadline();
+        final Priority priority = task.getPriority();
+        final Instant deadline = task.getDeadline();
 
         final Instant now = Instant.now();
         long remainingDays = Duration.between(now, deadline).toDays();
