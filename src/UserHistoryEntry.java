@@ -22,6 +22,10 @@ public record UserHistoryEntry(
         details = (details != null) ? details : "no details"; // if/else
     }
 
+    public static UserHistoryEntry of(Task task, UserEventType eventType, Instant occuredAt, String details) {
+        return of(task, eventType, occuredAt, 0, details);
+    }
+
     public static UserHistoryEntry of(Task task, UserEventType eventType, Instant occurredAt, int experienceDelta, String details)
     {
         TaskSnapshot snapshot = (task != null) ? TaskSnapshot.from(task) : null;
@@ -36,5 +40,9 @@ public record UserHistoryEntry(
     public Optional<TaskSnapshot> snapshot()
     {
         return Optional.ofNullable(taskSnapshot);
+    }
+
+    public Instant occuredAt() {
+        return occurredAt;
     }
 }
