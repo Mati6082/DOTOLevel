@@ -7,9 +7,9 @@ public class HabitualTask extends Task
     private int habitStreak;
 
 
-    public HabitualTask(int UUID, String taskName, String description, Priority priority, Instant deadline, TaskStatus status, Category category, int skipCount, int recurrenceDays, int habitStreak)
+    public HabitualTask(String taskName, String description, Priority priority, Instant deadline, TaskStatus status, Category category, int skipCount, int recurrenceDays, int habitStreak)
     {
-        super(UUID, taskName, description, priority, deadline, status, category, skipCount);
+        super(taskName, description, priority, deadline, status, category, skipCount);
         this.recurrenceDays = recurrenceDays;
         this.habitStreak = habitStreak;
     }

@@ -170,10 +170,10 @@ public class User {
         Objects.requireNonNull(entry, "History entry cannot be null");
 
         if (!history.isEmpty()) {
-            Instant lastTimestamp = history.getLast().occuredAt();
-            if (entry.occuredAt().isBefore(lastTimestamp)) {
+            Instant lastTimestamp = history.getLast().occurredAt();
+            if (entry.occurredAt().isBefore(lastTimestamp)) {
                 throw new IllegalArgumentException(
-                        "History entry timestamp (" + entry.occuredAt() + ") cannot precede last recorded event (" + lastTimestamp + ")"
+                        "History entry timestamp (" + entry.occurredAt() + ") cannot precede last recorded event (" + lastTimestamp + ")"
                 );
             }
         }

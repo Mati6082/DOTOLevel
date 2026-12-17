@@ -42,7 +42,7 @@ public record UserHistoryEntry(
         return Optional.ofNullable(taskSnapshot);
     }
 
-    public Instant occuredAt() {
+    public Instant occurredAt() {
         return occurredAt;
     }
 }

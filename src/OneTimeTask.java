@@ -2,9 +2,9 @@ import java.time.Instant;
 
 public class OneTimeTask extends Task
 {
-    public OneTimeTask(int UUID, String taskName, String description, Priority priority, Instant deadline, TaskStatus status, Category category, int skipCount)
+    public OneTimeTask(String taskName, String description, Priority priority, Instant deadline, TaskStatus status, Category category, int skipCount)
     {
-        super(UUID, taskName, description, priority, deadline, status, category, skipCount);
+        super(taskName, description, priority, deadline, status, category, skipCount);
     }
 
     public boolean isRecurring()

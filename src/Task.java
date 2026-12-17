@@ -1,8 +1,9 @@
 import java.time.Duration;
 import java.time.Instant;
+import java.util.UUID;
 
 public class Task {
-    final private int UUID;
+    final private UUID taskID;
     private String taskName;
     private String description;
     private Priority priority;
@@ -11,8 +12,8 @@ public class Task {
     private Category category;
     private int skipCount;
 
-    public Task(int UUID, String taskName, String description, Priority priority, Instant deadline, TaskStatus status, Category category, int skipCount) {
-        this.UUID = UUID;
+    public Task(String taskName, String description, Priority priority, Instant deadline, TaskStatus status, Category category, int skipCount) {
+        this.taskID = UUID.randomUUID();
         this.taskName = taskName;
         this.description = description;
         this.priority = priority;
@@ -22,13 +23,13 @@ public class Task {
         this.skipCount = skipCount;
     }
 
-    public int getId() {
-        return UUID;
+    public UUID getId() {
+        return taskID;
     }
 
     @Override
     public int hashCode() {
-        return Integer.hashCode(UUID);
+        return taskID.hashCode();
     }
 
     public String getTaskName() {
@@ -65,7 +66,7 @@ public class Task {
         return deadline;
     }
 
-    public TaskStatus getTaskStatus() {
+    public TaskStatus getStatus() {
         return status;
     }
 
